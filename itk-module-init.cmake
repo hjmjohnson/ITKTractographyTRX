@@ -1,5 +1,5 @@
 option(TractographyTRX_FETCH_TRX_CPP "Fetch trx-cpp if not found" ON)
-set(TRX_CPP_GIT_TAG "23074d1185097446c30b362b94e4efbae78f1e10" CACHE STRING "trx-cpp git tag")
+set(TRX_CPP_GIT_TAG "11d0c8106ff88454d67d4ea96aadcc36d9ff2921" CACHE STRING "trx-cpp git tag")
 
 find_package(trx-cpp QUIET)
 if(trx-cpp_FOUND)
@@ -82,7 +82,7 @@ if(NOT trx-cpp_FOUND)
     message(STATUS "trx-cpp not found; fetching ${TRX_CPP_GIT_TAG}")
     FetchContent_Declare(
       trx_cpp
-      GIT_REPOSITORY https://github.com/tee-ar-ex/trx-cpp.git
+      GIT_REPOSITORY https://github.com/hjmjohnson/trx-cpp.git
       GIT_TAG ${TRX_CPP_GIT_TAG}
     )
     set(_saved_BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS})
