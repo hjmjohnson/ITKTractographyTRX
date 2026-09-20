@@ -1,9 +1,11 @@
 name: Build, test (Python wrapping)
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
+      - itk6-python-build
   pull_request:
 
 jobs:
@@ -29,5 +31,8 @@ jobs:
     uses: InsightSoftwareConsortium/ITKRemoteModuleBuildTestPackageAction/.github/workflows/build-test-package-python.yml@main
     with:
       cmake-options: ""
-      itk-wheel-tag: "v5.4.5"
-      itk-python-package-tag: "v5.4.5"
+      itk-wheel-tag: 'v6.0rc01.dev20260915'
+      itk-python-package-tag: 'itk6-build-system-v2'
+      itk-python-package-org: 'BRAINSia'
+      python3-minor-versions: '["11"]'
+      manylinux-platforms: '["_2_28-x64"]'
